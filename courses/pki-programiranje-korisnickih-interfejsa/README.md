@@ -58,3 +58,5 @@ Sadržaj se ne vidi u HTML-u glavne strane, nego se učitava iz fragmenata:
 Fragmenti se mogu čitati preko `curl`, pa nije potrebna pregledač.
 
 Beleška o zadatku: `beleske/projekat-2026-27.md`.
+
+Specifikacija za Zadatak 1 (pravila, stanja, 27 funkcionalnosti, pitanja za asistenta): `beleske/zadatak1-specifikacija.md`.

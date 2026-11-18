@@ -64,7 +64,7 @@ Dokument opisuje **šta korisnik radi, koje podatke unosi i kako izvršava akcij
 
 ## Ključne odluke koje treba doneti (pretpostavke)
 
-Ovo su pitanja koja tekst ostavlja otvorenim. Svako treba da se zapiše kao pretpostavka u Zadatku 1.
+Ovo su pitanja koja tekst ostavlja otvorenim. Odluke su donete 18.11.2026. i stoje u `zadatak1-specifikacija.md`, odeljak 3.
 
 - **Stanja rezervacije i iznajmljivanja**: npr. rezervisano → preuzeto (aktivno) → vraćeno (završeno), plus otkazano / istekla rezervacija. Šta se dešava ako korisnik ne preuzme u roku?
 - **Obračun cene**: cena po satu × vreme, kako se zaokružuje, da li se naplaćuje minimalni period
