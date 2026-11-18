@@ -22,6 +22,27 @@ Predmet: Programiranje korisničkih interfejsa (13M111PKI). Nastava je počela 2
 
 Detalji i tekst: `courses/pki-programiranje-korisnickih-interfejsa/`.
 
+Predavanja su utorkom (24.11., 1.12., 8.12.).
+
+### Raspored do 10.12.
+
+- **18–27.11.:** PP1 ima prioritet. Za PKI samo nabrojati funkcije i otvorene odluke, bez pisanja.
+- **29.11–3.12.:** pretpostavke i opis funkcionalnosti (glavni deo).
+- **4–7.12.:** cilj, opseg, uloge, tokovi, provera da svaka funkcija ima Podatke i Opis.
+- **8–9.12.:** čitanje po listi iz zadatka, predaja najkasnije **9.12.**
+
+### Zadatak 1: obavezno u dokumentu
+
+- [ ] Cilj
+- [ ] Opseg, najmanje 3 funkcionalnosti van opsega
+- [ ] Korisnici i uloge (mobilna / veb)
+- [ ] Ograničenja i pretpostavke, najmanje 5
+- [ ] Dva uspešna toka korišćenja
+- [ ] Opis funkcionalnosti u formatu Funkcionalnost / Podaci / Opis, sa uspehom i greškom
+- [ ] Bez opisa izgleda ekrana i rasporeda elemenata
+
+Zadatak 2 planiramo posle 10.12, jer zavisi od zahteva iz Zadatka 1.
+
 ## Kalendar
 
 | Datum | Šta | Napomena |

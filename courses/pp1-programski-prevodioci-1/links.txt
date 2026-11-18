@@ -79,3 +79,9 @@ kolokvijumi|http://ir4pp1.etf.rs/Rokovi/si4pp1-2011-kol1.pdf|2011_k1_zadaci.pdf
 kolokvijumi|http://ir4pp1.etf.rs/Rokovi/si4pp1-zadaci-2012_2013-k1.pdf|2012_k1_zadaci.pdf
 kolokvijumi|http://ir4pp1.etf.rs/Rokovi/si4pp1-zadaci-2012_2013-k2.pdf|2012_k2_zadaci.pdf
 kolokvijumi|http://ir4pp1.etf.rs/Rokovi/si4pp1-resenje-2012_2013-k2.pdf|2012_k2_resenje.pdf
+# STARO: postavka projekta iz 2025/26 (NIJE za 2026/27). Samo za vezbanje, ne vazi za bodove.
+projekat-2025-26-STARO|http://ir4pp1.etf.rs/Domaci/2025-2026/pp1_2025_2026_jan.pdf|postavka_jan-feb_2025-26_STARO.pdf
+projekat-2025-26-STARO|http://ir4pp1.etf.rs/Domaci/2025-2026/pp1_2025_2026_jul.pdf|izmene_jul_2025-26_STARO.pdf
+projekat-2025-26-STARO|http://ir4pp1.etf.rs/Domaci/2025-2026/mikrojava_2025_2026_jan.pdf|specifikacija_Mikrojava_2025-26_STARO.pdf
+projekat-2025-26-STARO|http://ir4pp1.etf.rs/Domaci/GenerisanjeKoda-TestPrimeri_25_26_jan_feb.zip|testovi_generisanje_koda_jan-feb_2025-26_STARO.zip
+projekat-2025-26-STARO|http://ir4pp1.etf.rs/Domaci/GenerisanjeKoda-TestPrimeri_25_26_jul.zip|testovi_generisanje_koda_jul_2025-26_STARO.zip

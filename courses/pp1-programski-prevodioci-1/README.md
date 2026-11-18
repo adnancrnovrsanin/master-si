@@ -47,6 +47,15 @@ Studenti kažu da je ove godine prva kolokvijumska nedelja dve nedelje kasnije n
 
 Pročitaj `materijali/vezbe/13E114PP1_2025_26_predispitne_obaveze.pdf` (to je za prošlu godinu, 2026/27 verziju potraži na sajtu).
 
+## Rokovi mimo kolokvijuma (provereno 18.11.2026.)
+
+- **Projekat**: postavka za 2026/27 još nije na sajtu (`Domaci.html`). Prošle godine je postavka za januarsko-februarski rok objavljena 31.12.2025, pa očekujem sličan termin. Odbrana je u unapred određenim terminima u svakom ispitnom roku. Mora biti odbranjen u istom ili ranijem roku u odnosu na ispit.
+- **Odbranjen projekat važi za sve ispitne rokove tekuće i naredne školske godine** (početna strana sajta).
+- **Predispitne obaveze 2026/27**: sajt još linkuje PDF za 2025/26.
+- **Dopuna pravila polaganja** (PDF na sajtu) dozvoljava nadoknadu jednog kolokvijuma i/ili završnog ispita u svakom roku do kraja godine. Dokument pominje 2023/24 i 2025/26, pa je verovatno zastareo. Treba potvrditi kod asistenata da li važi za 2026/27.
+- **Ispitni rokovi 2026/27** nisu na stranici Rokovi. Prošle godine su bili januar, februar, jul, avgust i septembar. Datume K (28.11.) i alternative (23.1.) sam preuzeo iz studentske službe, nisu potvrđeni na sajtu.
+- **Obaveštenja**: mejling lista IR, stranica liste: https://lists.etf.bg.ac.rs/wws/info/13e114pp1 (adresa za slanje nije na sajtu).
+
 ## Napomene
 
 - Stari zadaci su u `materijali/kolokvijumi/`. Za tebe su relevantni `13E114PP1_K_*` i stariji `pp1-*-k.pdf` (IR). Fajlove `13S114PP1_K1/K2` koristi samo kao dodatnu vežbu, jer je SI gradivo podeljeno na dva kolokvijuma.
