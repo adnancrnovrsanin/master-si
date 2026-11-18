@@ -1,0 +1,12 @@
+projektni-zadatak|http://ms1pki.etf.rs/projekat/Projektni zadatak 2026_2027.pdf|ProjektniZadatak_2026_2027.pdf
+pravilnik|http://ms1pki.etf.rs/info/MS1PKIPravila.pdf|MS1PKIPravila.pdf
+arhiva-projekti|http://ms1pki.etf.rs/projekat/ProjektniZadatak_2017_18.pdf|ProjektniZadatak_2017_18.pdf
+arhiva-projekti|http://ms1pki.etf.rs/projekat/Projektni zadatak 2018_2019.pdf|ProjektniZadatak_2018_2019.pdf
+arhiva-projekti|http://ms1pki.etf.rs/projekat/Projektni zadatak 2019_2020.pdf|ProjektniZadatak_2019_2020.pdf
+arhiva-projekti|http://ms1pki.etf.rs/projekat/Projektni zadatak 2020_2021.pdf|ProjektniZadatak_2020_2021.pdf
+arhiva-projekti|http://ms1pki.etf.rs/projekat/Projektni zadatak 2021_2022.pdf|ProjektniZadatak_2021_2022.pdf
+arhiva-projekti|http://ms1pki.etf.rs/projekat/Projektni zadatak 2022_2023.pdf|ProjektniZadatak_2022_2023.pdf
+arhiva-projekti|http://ms1pki.etf.rs/projekat/Projektni zadatak 2023_2024.pdf|ProjektniZadatak_2023_2024.pdf
+arhiva-projekti|http://ms1pki.etf.rs/projekat/Projektni zadatak 2024_2025.pdf|ProjektniZadatak_2024_2025.pdf
+arhiva-projekti|http://ms1pki.etf.rs/projekat/Projektni zadatak 2025_2026.pdf|ProjektniZadatak_2025_2026.pdf
+arhiva-projekti|http://ms1pki.etf.rs/projekat/2015 - primer 1 i 2 faze.zip|primer_2015_faze_1_2.zip
