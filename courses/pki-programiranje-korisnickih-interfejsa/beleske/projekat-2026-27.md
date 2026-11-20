@@ -4,7 +4,7 @@ Izvor: `materijali/projektni-zadatak/ProjektniZadatak_2026_2027.pdf`. Nije potvr
 
 ## Sistem u jednoj rečenici
 
-Iznajmljivanje tehničke opreme na fakultetu (kamere, mikrofoni, laptopovi). Dve aplikacije: **mobilna za Korisnika** i **veb za Administratora**. Baza nije obavezna, podaci mogu lokalno, ali sve funkcije moraju raditi.
+Iznajmljivanje tehničke opreme na fakultetu (kamere, mikrofoni, laptopovi). Dve aplikacije: **mobilna za Korisnika** i **veb za Administratora**. Baza nije obavezna, ali je dozvoljena. Odluka: server sa bazom, a obe aplikacije su njegovi klijenti (`zadatak1-specifikacija.md`, pravilo 25).
 
 ## Uloge i funkcije
 
