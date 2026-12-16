@@ -85,3 +85,5 @@ projekat-2025-26-STARO|http://ir4pp1.etf.rs/Domaci/2025-2026/pp1_2025_2026_jul.p
 projekat-2025-26-STARO|http://ir4pp1.etf.rs/Domaci/2025-2026/mikrojava_2025_2026_jan.pdf|specifikacija_Mikrojava_2025-26_STARO.pdf
 projekat-2025-26-STARO|http://ir4pp1.etf.rs/Domaci/GenerisanjeKoda-TestPrimeri_25_26_jan_feb.zip|testovi_generisanje_koda_jan-feb_2025-26_STARO.zip
 projekat-2025-26-STARO|http://ir4pp1.etf.rs/Domaci/GenerisanjeKoda-TestPrimeri_25_26_jul.zip|testovi_generisanje_koda_jul_2025-26_STARO.zip
+# Projekat za januarsko-februarski rok 2026/27
+projekat-2026-27|http://ir4pp1.etf.rs/Domaci/2026-2027/pp1_2026_2027_jan.pdf|pp1_2026_2027_jan.pdf
