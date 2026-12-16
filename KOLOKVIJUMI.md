@@ -73,45 +73,42 @@ Formula: bolja od `P + K + ispit/2` i `P + ispit`. Za prolaz: K+ispit ≥ 31 i u
 
 K je dakle **opcija sa nultim downside-om**, ali pošto se ionako ide na ispit u januaru — vredi ga uzeti.
 
-## Plan pripreme za K (8–28.11.)
+## Zvanični obim (asistent Mihajlo, 20.11.2026.)
 
-Sve teme, ne samo tri najverovatnije — vremena sada ima.
+**Predavanja:** P1, P2, P2a, P3, P3a, P4, P5, P5a.
+**Vežbe:** V1, V3 + dodatak, V4.
 
-### Nedelja 1 (8–15.11., ~15h) — leksika i automati
-
-| Dan | Šta |
+| Materijal | Tema |
 |---|---|
-| ned 8. | `01` beleška, sekcija 2 (algoritmi) |
-| pon 9. | Z1: (c) DKA, (d) minimizacija |
-| uto 10. | Z2 (Tompson + NKA→DKA + minimizacija) |
-| sre 11. | Z3 (zvezdasto zatvaranje DKA) |
-| čet 12. | Z4 (gramatike) |
-| pet 13. | Z11 (konačni procesor) |
-| sub 14. | ponovi Z1–Z4 bez gledanja rešenja |
-| ned 15. | Z12 (suvišni neterminali) + `K1-cheatsheet.md` §1–3 |
+| P1 | Uvod |
+| P2, P2a | Leksička analiza, algoritam pozicija |
+| P3 | Konačni procesori |
+| P3a | Sintaksna analiza (gramatike) |
+| P4, P5 | Parsiranje od dna ka vrhu (LR) |
+| P5a | Oporavak od grešaka |
+| V1 | Leksička analiza (+ dodatak) |
+| V3 | Sintaksna analiza — gramatike (+ dodatak) |
+| V4 | Parsiranje od dna ka vrhu / potisni automati |
 
-### Nedelja 2 (16–22.11., ~15h) — potisni automati i LR
+**Nije u obimu:** P6 (parsiranje od vrha ka dnu), P7/P7a, P8a–P11a, V2 (JFlex), V5 (CUP), V6, V7–V12.
 
-| Dan | Šta |
-|---|---|
-| pon 16. | `04` beleška: rad automata + projektovanje |
-| uto 17. | Z5 (PDA za `aⁿbᵐcᵏ`, m=n+k) |
-| sre 18. | Z6 (PDA sa negacijama, suma = 0) |
-| čet 19. | `05` beleška: LR(0), closure, goto |
-| pet 20. | Z7 (rekonstrukcija LR(0) iz tabela, SLR(1)) |
-| sub 21. | Z8 (SLR(1) vs LALR(1)) |
-| ned 22. | ponovi Z5–Z8, pa `K1-cheatsheet.md` §4–5 |
+→ **Z10 (FIRST/FOLLOW, LL(1), rekurzivni spust) se preskače** — ranija pretpostavka „do P8, V1–V6" bila je preširoka.
 
-### Nedelja 3 (23–27.11., ~8h) — top-down, oporavak, provere
+## Plan (20–28.11., ~18h)
 
-| Dan | Šta |
-|---|---|
-| pon 23. | `07` + Z10 (FIRST/FOLLOW, LL(1), rekurzivni spust) |
-| uto 24. | `06` + Z9 (panic mode, običan i poboljšani) |
-| sre 25. | **probni K #1** (Z1, Z4, Z7) na 90 min + analiza |
-| čet 26. | **probni K #2** (Z2, Z6, Z8) na 90 min + analiza |
-| pet 27. | **probni K #3** (Z3, Z5, Z10) na 90 min + ceo `K1-cheatsheet.md` |
-| sub 28. | **PP1 K** |
+| Dan | Šta | Vreme |
+|---|---|---|
+| pet 20. | Z3 — zvezdasto zatvaranje DKA | 1.5h |
+| sub 21. | **Z4 + Z12** — gramatike, suvišni neterminali, dvosmislenost | 4.5h |
+| ned 22. | **Z7** — LR(0) automat, SLR(1) tabela, rad parsera | 4.5h |
+| pon 23. | Z8 — LALR(1), razlika SLR vs LALR | 1.5h |
+| uto 24. | Z5 + Z6 — potisni automati | 1.5h |
+| sre 25. | Z9 — panic mode (običan i poboljšani) | 1.5h |
+| čet 26. | **probni K** (Z1, Z4, Z7) na 90 min + analiza | 1.5h |
+| pet 27. | analiza grešaka, najslabija tema, ceo `K1-cheatsheet.md` | 1.5h |
+| sub 28. | **PP1 K** | |
+
+Z11 (konačni procesor) — samo ako ostane vremena; **prvi na odsecanje**, pa Z9.
 
 Pravilo: svaki zadatak prvo na papiru bez beleški, pa uporedi sa `vezbanje-resenja.md`. Provere se rade na vreme (90 min), ne u delovima.
 
@@ -146,8 +143,9 @@ Zato je realnije da se IS i PS upišu ponovo sa kolokvijumima, nego da se polaž
 - [x] Datumi i dani u nedelji provereni (PP1 subota 28.11.)
 - [x] Istraženi rokovi projekata (nijedan pre kolokvijuma)
 - [x] Novi plan: jedan kolokvijum, sve PP1 teme
+- [x] Zvanični obim od asistenta (20.11.) — P6/Z10 otpada
 - [ ] Pitati profesora/asistente za projekat u januarskom roku
 - [ ] Proveriti u servisu: IS/PS bez kolokvijuma
 - [ ] Satnica PP1 K
-- [ ] PP1: Z1–Z12 + tri probna kolokvijuma
+- [ ] PP1: Z1, Z2 ✅ · Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z12 · Z11 ako ostane
 - [ ] Decembar: alati za projekat (JFlex, CUP, AST-CUP, Mikrojava)

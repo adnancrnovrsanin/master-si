@@ -3,7 +3,7 @@
 - Predmet: Programiranje korisničkih interfejsa, 13M111PKI
 - Školska godina: 2026/2027
 - Student: Adnan Crnovršanin
-- Broj indeksa: ____
+- Broj indeksa: 3521/26
 
 ## 1. Cilj
 
@@ -135,7 +135,7 @@ Zadatak je u ovim tačkama nepotpun, pa ih popunjavam sopstvenim odlukama. Uz sv
 23. Svaka stavka opreme je jedan fizički primerak. Više istih uređaja se vode kao posebne stavke, na primer Laptop Dell 1 i Laptop Dell 2. Razlog je što se termin vezuje za konkretan uređaj, pa samo tako zabrana preklapanja ima smisla.
 24. Sistem generiše QR kod pri dodavanju opreme, a administrator ga štampa i lepi na uređaj. Mesto za preuzimanje i vraćanje ima jedan stalni QR kod, koji je deo početnog skupa podataka. Razlog je što bez nalepnice nema preuzimanja, pa svaki uređaj mora da je dobije odmah.
 25. Kad administrator promeni status opreme iz Dostupna u Na održavanju ili Isključena, sistem otkazuje sve buduće rezervacije te opreme i obaveštava korisnike. Aktivno iznajmljivanje se završava normalno. Razlog je što bi inače korisnik došao po opremu koje nema.
-26. Oprema se ne briše, a trajno povlačenje je status Isključena. Razlog je što istorija iznajmljivanja tako ostaje cela.
+26. Oprema se ne briše. Privremeno isključenje iz sistema je status Isključena, a administrator opremu može da vrati u status Dostupna. Razlog je što istorija iznajmljivanja tako ostaje cela.
 27. Svaka promena statusa opreme ima razlog i upisuje se u istoriju statusa te opreme, sa vremenom i administratorom. Prvu stavku istorije upisuje dodavanje opreme. Razlog je što zadatak traži praćenje opreme i tokom održavanja, a sam status ne kaže zašto i koliko dugo je oprema bila van upotrebe.
 
 #### Prijave i kontrola
@@ -221,7 +221,7 @@ Ako je polje prazno, sistem to kaže. Ako su korisničko ime ili lozinka pogreš
 
 **Podaci:** Nema.
 
-**Opis:** Prijavljeni korisnik bira opciju za odjavu. Sistem prekida sesiju i otvara prijavu. Aktivno iznajmljivanje, rezervacije i obaveštenja ostaju sačuvani i ponovo su dostupni posle sledeće prijave. Greške nema.
+**Opis:** Prijavljeni korisnik bira opciju za odjavu. U slučaju uspeha, sistem prekida sesiju i otvara prijavu. Aktivno iznajmljivanje, rezervacije i obaveštenja ostaju sačuvani i ponovo su dostupni posle sledeće prijave. Ako nema veze sa serverom, sistem kaže da odjava nije izvršena, a korisnik ostaje prijavljen.
 
 #### Funkcionalnost: Izmena profila
 
@@ -247,9 +247,9 @@ Ako je trenutna lozinka pogrešna, nova prekratka ili se potvrda razlikuje, sist
 
 **Podaci:** Pretraga po nazivu, filter po tipu, filter po terminu: dan, početni i krajnji sat.
 
-**Opis:** Posle prijave korisnik vidi katalog. Svaka stavka ima fotografiju i naziv. Katalog sadrži samo opremu sa statusom Dostupna. Korisnik može da unese deo naziva za pretragu, da izabere tip sa liste, a to su kamera, mikrofon, laptop, projektor, stativ i ostalo, i da zada termin. Kad je termin zadat, katalog prikazuje samo opremu koja je slobodna u celom tom terminu, pa korisnik ne otvara redom kalendar svakog primerka. Pretraga i filteri mogu da se kombinuju. Izborom stavke otvaraju se detalji opreme, a ako je termin zadat, rezervacija tog termina je odmah pripremljena.
+**Opis:** Posle prijave korisnik vidi katalog. Svaka stavka ima fotografiju i naziv. Katalog sadrži samo opremu sa statusom Dostupna. Korisnik može da unese deo naziva za pretragu, da izabere tip sa liste, a to su kamera, mikrofon, laptop, projektor, stativ i ostalo, i da zada termin. Kad je termin zadat, katalog prikazuje samo opremu koja je slobodna u celom tom terminu, pa korisnik ne otvara redom kalendar svakog primerka. Pretraga i filteri mogu da se kombinuju. U slučaju uspeha, sistem prikazuje listu opreme koja odgovara pretrazi i filterima. Izborom stavke otvaraju se detalji opreme, a ako je termin zadat, rezervacija tog termina je odmah pripremljena.
 
-Za zadati termin važe ista pravila kao pri rezervaciji: radni dan, celi sati između 08:00 i 20:00, najviše 30 dana unapred. Ako termin ne poštuje ta pravila, sistem kaže šta nije u redu. Ako nijedna oprema ne odgovara pretrazi i filterima, sistem to kaže i korisnik može da promeni uslove.
+Za zadati termin važe ista pravila kao pri rezervaciji: radni dan, celi sati između 08:00 i 20:00, najviše 30 dana unapred. Ako termin ne poštuje ta pravila, sistem kaže šta nije u redu. Ako nijedna oprema ne odgovara pretrazi i filterima, sistem to kaže i korisnik može da promeni uslove. Ako nema veze sa serverom, sistem to kaže i katalog se ne prikazuje.
 
 #### Funkcionalnost: Detalji opreme i kalendar
 
@@ -257,7 +257,7 @@ Za zadati termin važe ista pravila kao pri rezervaciji: radni dan, celi sati iz
 
 **Opis:** Kad korisnik izabere opremu u katalogu, sistem prikazuje tip, opis i cenu po satu. Korisnik bira dan, od danas do 30 dana unapred. Za radni dan sistem prikazuje svih 12 satnih termina između 08:00 i 20:00 kao slobodne ili zauzete. Za subotu i nedelju sistem kaže da je neradni dan i ne nudi termine. Zauzeti termin ne otkriva ko ga je rezervisao. Termini koji su već prošli u današnjem danu nisu slobodni za rezervaciju. Iz detalja korisnik prelazi na rezervaciju.
 
-Greške nema, a radni dan bez ijedne rezervacije prikazuje sve termine kao slobodne.
+U slučaju uspeha, sistem prikazuje termine izabranog dana, a radni dan bez ijedne rezervacije prikazuje sve termine kao slobodne. Ako nema veze sa serverom, sistem to kaže i termine ne prikazuje.
 
 #### Funkcionalnost: Rezervacija
 
@@ -273,11 +273,11 @@ Ako je dan neradni, termin u prošlosti, zauzet ili van dozvoljenog raspona, sis
 
 **Podaci:** Izabrana rezervacija, izabrani zamenski primerak.
 
-**Opis:** Korisnik otvara listu svojih predstojećih rezervacija, to jest onih u stanju Rezervisano. Za svaku vidi opremu, dan i sate. Ako prethodni korisnik kasni sa vraćanjem te opreme, uz rezervaciju stoji upozorenje da oprema kasni. Izborom rezervacije nudi mu se otkazivanje, koje traži potvrdu. Posle potvrde sistem prebacuje rezervaciju u stanje Otkazano i oslobađa termin, pa ga drugi korisnici mogu rezervisati.
+**Opis:** Korisnik otvara listu svojih predstojećih rezervacija, to jest onih u stanju Rezervisano. Za svaku vidi opremu, dan i sate. Ako prethodni korisnik kasni sa vraćanjem te opreme, uz rezervaciju stoji upozorenje da oprema kasni. Izborom rezervacije nudi mu se otkazivanje, koje traži potvrdu. U slučaju uspeha, posle potvrde sistem prebacuje rezervaciju u stanje Otkazano i oslobađa termin, pa ga drugi korisnici mogu rezervisati.
 
 Dok oprema kasni, korisniku se nudi i zamena primerka. Sistem prikazuje slobodne primerke istog tipa za isti termin. Kad korisnik izabere jedan i potvrdi, sistem u istom koraku oslobađa stari termin i zauzima novi, sa cenom po satu novog primerka iz tog trenutka. Rezervacija ostaje u stanju Rezervisano.
 
-Ako nema slobodnog primerka istog tipa, sistem to kaže, a korisnik može da sačeka ili da otkaže. Ako je izabrani primerak u međuvremenu zauzeo neko drugi, sistem to kaže i nudi ostale. Ako korisnik odustane, rezervacija ostaje kakva je bila. Rezervacija koja se više ne može otkazati, jer je preuzeta ili istekla, ne nalazi se u ovoj listi. Otkazane i istekle rezervacije korisnik nalazi u istoriji.
+Ako nema slobodnog primerka istog tipa, sistem to kaže, a korisnik može da sačeka ili da otkaže. Ako je izabrani primerak u međuvremenu zauzeo neko drugi, sistem to kaže i nudi ostale. Ako korisnik odustane, rezervacija ostaje kakva je bila. Rezervacija koja se više ne može otkazati, jer je preuzeta ili istekla, ne nalazi se u ovoj listi. Ako nema veze sa serverom, sistem to kaže i ništa se ne menja. Otkazane i istekle rezervacije korisnik nalazi u istoriji.
 
 #### Funkcionalnost: Potvrda preuzimanja
 
@@ -315,9 +315,9 @@ Ako skenirani kod nije kod mesta za preuzimanje i vraćanje, sistem kaže da se 
 
 **Podaci:** Nema.
 
-**Opis:** Korisnik otvara istoriju i vidi sve svoje stavke koje više nisu u toku, svaku sa stanjem. Za Završeno i Zatvoreno prikazuju se datum, trajanje i ukupna cena. Za Otkazano i Isteklo prikazuju se datum i rezervisani termin, bez trajanja i iznosa, jer korišćenja nije bilo. Izborom završenog iznajmljivanja otvara se detalj sa fotografijama koje je korisnik snimio pri vraćanju, a iz detalja može da prijavi problem sa tom opremom. Za zatvoreno iznajmljivanje detalj prikazuje napomenu administratora.
+**Opis:** Korisnik otvara istoriju. U slučaju uspeha, sistem prikazuje sve njegove stavke koje više nisu u toku, svaku sa stanjem. Za Završeno i Zatvoreno prikazuju se datum, trajanje i ukupna cena. Za Otkazano i Isteklo prikazuju se datum i rezervisani termin, bez trajanja i iznosa, jer korišćenja nije bilo. Izborom završenog iznajmljivanja otvara se detalj sa fotografijama koje je korisnik snimio pri vraćanju, a iz detalja može da prijavi problem sa tom opremom. Za zatvoreno iznajmljivanje detalj prikazuje napomenu administratora.
 
-Ako korisnik još nema nijednu stavku u istoriji, sistem kaže da je istorija prazna.
+Ako korisnik još nema nijednu stavku u istoriji, sistem kaže da je istorija prazna. Ako nema veze sa serverom, sistem to kaže i istoriju ne prikazuje.
 
 #### Funkcionalnost: Obaveštenja
 
@@ -334,7 +334,7 @@ Ako korisnik još nema nijednu stavku u istoriji, sistem kaže da je istorija pr
 
 Svako obaveštenje ima tekst i vreme, a nepročitana su označena. Kad korisnik otvori obaveštenje, ono se označava kao pročitano. Obaveštenja ostaju u listi i posle čitanja.
 
-Greške nema. Ako korisnik nije dozvolio push obaveštenja, ona stižu samo u listu u aplikaciji. Ako obaveštenja još nema, sistem prikazuje praznu listu.
+U slučaju uspeha, nova obaveštenja stižu u listu i kao push. Ako korisnik nije dozvolio push obaveštenja, ona stižu samo u listu u aplikaciji. Ako obaveštenja još nema, sistem prikazuje praznu listu. Ako nema veze sa serverom, lista se ne osvežava, a sistem to kaže.
 
 #### Funkcionalnost: Prijava problema
 
@@ -362,7 +362,7 @@ Ako je polje prazno ili su podaci pogrešni, sistem prikazuje poruku o grešci. 
 
 **Podaci:** Nema.
 
-**Opis:** Administrator bira opciju za odjavu. Sistem prekida sesiju i otvara prijavu. Greške nema.
+**Opis:** Administrator bira opciju za odjavu. U slučaju uspeha, sistem prekida sesiju i otvara prijavu. Ako nema veze sa serverom, sistem kaže da odjava nije izvršena, a administrator ostaje prijavljen.
 
 #### Funkcionalnost: Izmena profila
 
@@ -388,9 +388,9 @@ Ako je trenutna lozinka pogrešna, nova prekratka ili se potvrda razlikuje, sist
 
 **Podaci:** Pretraga po nazivu, filter po tipu i statusu.
 
-**Opis:** Posle prijave administrator vidi spisak sve opreme, bez obzira na status, sa nazivom, tipom i statusom. Može da unese deo naziva za pretragu i da filtrira po tipu i po statusu, a to su Dostupna, Na održavanju i Isključena. Iz spiska otvara dodavanje nove opreme, detalj opreme sa istorijom statusa, izmenu postojeće i promenu statusa.
+**Opis:** Posle prijave sistem u slučaju uspeha prikazuje administratoru spisak sve opreme, bez obzira na status, sa nazivom, tipom i statusom. Može da unese deo naziva za pretragu i da filtrira po tipu i po statusu, a to su Dostupna, Na održavanju i Isključena. Iz spiska otvara dodavanje nove opreme, detalj opreme sa istorijom statusa, izmenu postojeće i promenu statusa.
 
-Ako nijedna oprema ne odgovara pretrazi i filterima, sistem to kaže.
+Ako nijedna oprema ne odgovara pretrazi i filterima, sistem to kaže. Ako nema veze sa serverom, sistem to kaže i spisak se ne prikazuje.
 
 #### Funkcionalnost: Dodavanje opreme
 
@@ -416,9 +416,9 @@ Greške su iste kao pri dodavanju. Sistem prikazuje poruku i ne čuva izmene dok
 
 **Podaci:** Novi status, razlog promene.
 
-**Opis:** Administrator iz pregleda ili detalja opreme bira stavku i novi status, Dostupna, Na održavanju ili Isključena, i upisuje razlog promene, na primer "servis objektiva" ili "vraćeno sa servisa". Oprema se ne briše, a trajno povlačenje je status Isključena. Ako menja status iz Dostupna u Na održavanju ili Isključena, sistem pre potvrde prikazuje koliko budućih rezervacija te opreme će otkazati. Administrator potvrđuje ili odustaje.
+**Opis:** Administrator iz pregleda ili detalja opreme bira stavku i novi status, Dostupna, Na održavanju ili Isključena, i upisuje razlog promene, na primer "servis objektiva" ili "vraćeno sa servisa". Oprema se ne briše. Privremeno isključenje iz sistema je status Isključena, a oprema može da se vrati u status Dostupna. Ako menja status iz Dostupna u Na održavanju ili Isključena, sistem pre potvrde prikazuje koliko budućih rezervacija te opreme će otkazati. Administrator potvrđuje ili odustaje.
 
-U slučaju potvrde, sistem menja status i u istoriju statusa te opreme upisuje vreme, stari i novi status, razlog i administratora. Otkazuje sve buduće rezervacije te opreme, koje prelaze u stanje Otkazano, i šalje obaveštenje svakom pogođenom korisniku. Aktivno iznajmljivanje te opreme se završava normalno. Povlačenje iz kataloga važi odmah, jer korisnik vidi samo opremu sa statusom Dostupna. Ako se status menja u Dostupna ili između Na održavanju i Isključena, nema rezervacija za otkazivanje, pa sistem samo menja status i upisuje promenu u istoriju.
+U slučaju uspeha, posle potvrde, sistem menja status i u istoriju statusa te opreme upisuje vreme, stari i novi status, razlog i administratora. Otkazuje sve buduće rezervacije te opreme, koje prelaze u stanje Otkazano, i šalje obaveštenje svakom pogođenom korisniku. Aktivno iznajmljivanje te opreme se završava normalno. Povlačenje iz kataloga važi odmah, jer korisnik vidi samo opremu sa statusom Dostupna. Ako se status menja u Dostupna ili između Na održavanju i Isključena, nema rezervacija za otkazivanje, pa sistem samo menja status i upisuje promenu u istoriju.
 
 Ako razlog nije unet ili ima manje od 5 ili više od 200 znakova, sistem prikazuje poruku i ne menja status. Ako administrator odustane, ništa se ne menja.
 
@@ -426,25 +426,25 @@ Ako razlog nije unet ili ima manje od 5 ili više od 200 znakova, sistem prikazu
 
 **Podaci:** Filter po stanju, opremi i korisniku.
 
-**Opis:** Administrator otvara pregled svih iznajmljivanja i za svako vidi korisnika, opremu, početak, kraj, iznos, stanje i oznaku prekoračenja. Može da filtrira po stanju, po opremi i po korisniku. Za aktivno iznajmljivanje iznos je trenutni, za završeno i zatvoreno konačan, a za rezervaciju koja još nije preuzeta prikazuje se rezervisani termin bez iznosa. Oznaka prekoračenja stoji uz iznajmljivanje koje traje ili je završeno posle rezervisanog kraja. Tako administrator vidi i slučaj kad prethodni korisnik nije vratio opremu pa sledeća rezervacija ističe, i na to reaguje van sistema. Uz svako iznajmljivanje u prekoračenju sistem prikazuje koliko kasnijih rezervacija te opreme ono ugrožava, pa administrator zna koga da zove van sistema i da li treba da zatvori iznajmljivanje. Izborom stavke otvara se detalj iznajmljivanja.
+**Opis:** Administrator otvara pregled svih iznajmljivanja. U slučaju uspeha, sistem za svako prikazuje korisnika, opremu, početak, kraj, iznos, stanje i oznaku prekoračenja. Može da filtrira po stanju, po opremi i po korisniku. Za aktivno iznajmljivanje iznos je trenutni, za završeno i zatvoreno konačan, a za rezervaciju koja još nije preuzeta prikazuje se rezervisani termin bez iznosa. Oznaka prekoračenja stoji uz iznajmljivanje koje traje ili je završeno posle rezervisanog kraja. Tako administrator vidi i slučaj kad prethodni korisnik nije vratio opremu pa sledeća rezervacija ističe, i na to reaguje van sistema. Uz svako iznajmljivanje u prekoračenju sistem prikazuje koliko kasnijih rezervacija te opreme ono ugrožava, pa administrator zna koga da zove van sistema i da li treba da zatvori iznajmljivanje. Izborom stavke otvara se detalj iznajmljivanja.
 
-Ako nijedno iznajmljivanje ne odgovara filterima, sistem to kaže.
+Ako nijedno iznajmljivanje ne odgovara filterima, sistem to kaže. Ako nema veze sa serverom, sistem to kaže i pregled se ne prikazuje.
 
 #### Funkcionalnost: Detalj iznajmljivanja
 
 **Podaci:** Izabrano iznajmljivanje.
 
-**Opis:** Administrator iz pregleda iznajmljivanja, ili iz prijave problema, otvara jedno iznajmljivanje. Sistem prikazuje podatke korisnika, rezervisano i stvarno vreme početka i kraja, konačan obračun, fotografije koje je korisnik priložio pri vraćanju i prijave problema vezane za to iznajmljivanje. Iz prijave se može otvoriti njen detalj. Za iznajmljivanje koje još traje, obračun je trenutni, a fotografija nema dok se oprema ne vrati. Za iznajmljivanje koje je zatvorio administrator sistem prikazuje i njegovu napomenu. Za aktivno iznajmljivanje koje je prekoračilo rezervisani kraj odavde se pokreće zatvaranje iznajmljivanja.
+**Opis:** Administrator iz pregleda iznajmljivanja, ili iz prijave problema, otvara jedno iznajmljivanje. U slučaju uspeha, sistem prikazuje podatke korisnika, rezervisano i stvarno vreme početka i kraja, konačan obračun, fotografije koje je korisnik priložio pri vraćanju i prijave problema vezane za to iznajmljivanje. Iz prijave se može otvoriti njen detalj. Za iznajmljivanje koje još traje, obračun je trenutni, a fotografija nema dok se oprema ne vrati. Za iznajmljivanje koje je zatvorio administrator sistem prikazuje i njegovu napomenu. Za aktivno iznajmljivanje koje je prekoračilo rezervisani kraj odavde se pokreće zatvaranje iznajmljivanja.
 
-Greške nema.
+Ako nema veze sa serverom, sistem to kaže i detalj se ne prikazuje.
 
 #### Funkcionalnost: Kalendar rezervacija
 
 **Podaci:** Dan ili nedelja, filter po opremi.
 
-**Opis:** Administrator bira prikaz za jedan dan ili celu nedelju i po želji filtrira po opremi. Sistem prikazuje sve rezervacije i iznajmljivanja po satima, od 08:00 do 20:00, sa opremom, korisnikom i stanjem. Otkazane i istekle rezervacije se ne prikazuju, jer ne zauzimaju termin. Završeno i zatvoreno iznajmljivanje zauzimaju vreme do stvarnog kraja, a aktivno iznajmljivanje koje je prekoračilo kraj zauzima vreme do trenutnog sata. Subota i nedelja nemaju termine. Kalendar služi samo za uvid u zauzetost opreme.
+**Opis:** Administrator bira prikaz za jedan dan ili celu nedelju i po želji filtrira po opremi. U slučaju uspeha, sistem prikazuje sve rezervacije i iznajmljivanja po satima, od 08:00 do 20:00, sa opremom, korisnikom i stanjem. Otkazane i istekle rezervacije se ne prikazuju, jer ne zauzimaju termin. Završeno i zatvoreno iznajmljivanje zauzimaju vreme do stvarnog kraja, a aktivno iznajmljivanje koje je prekoračilo kraj zauzima vreme do trenutnog sata. Subota i nedelja nemaju termine. Kalendar služi samo za uvid u zauzetost opreme.
 
-Greške nema. Ako u izabranom periodu nema nijedne rezervacije, sistem to kaže.
+Ako u izabranom periodu nema nijedne rezervacije, sistem to kaže. Ako nema veze sa serverom, sistem to kaže i kalendar se ne prikazuje.
 
 #### Funkcionalnost: Prijave problema
 
@@ -452,17 +452,17 @@ Greške nema. Ako u izabranom periodu nema nijedne rezervacije, sistem to kaže.
 
 **Opis:** Administrator vidi broj novih prijava odmah po prijavi na sistem i svaki put kad otvori pregled opreme ili listu prijava, pa novu prijavu primećuje bez traženja. U listi su nove prijave prve, a obrađene dolaze posle njih. Izborom prijave vidi opis, fotografiju, vreme, korisnika i povezano iznajmljivanje, iz kog otvara fotografije sa vraćanja. Za novu prijavu bira jednu od tri odluke, bez mera, na održavanje ili isključiti. Prijava sama ne menja status opreme, nego tek ova odluka.
 
-Ako izabere bez mera, prijava postaje Obrađena, a status opreme ostaje isti. Ako izabere na održavanje ili isključiti, sistem pre potvrde prikazuje koliko budućih rezervacija te opreme će biti otkazano. Posle potvrde oprema dobija status Na održavanju, odnosno Isključena, a u istoriju statusa se upisuje promena sa prijavom kao razlogom. Rezervacije prelaze u Otkazano, pogođeni korisnici dobijaju obaveštenje, a prijava postaje Obrađena. Aktivno iznajmljivanje se završava normalno. Ako oprema već nema status Dostupna, nema šta da se otkaže, pa sistem samo postavlja izabrani status.
+U slučaju uspeha, ako izabere bez mera, prijava postaje Obrađena, a status opreme ostaje isti. Ako izabere na održavanje ili isključiti, sistem pre potvrde prikazuje koliko budućih rezervacija te opreme će biti otkazano. Posle potvrde oprema dobija status Na održavanju, odnosno Isključena, a u istoriju statusa se upisuje promena sa prijavom kao razlogom. Rezervacije prelaze u Otkazano, pogođeni korisnici dobijaju obaveštenje, a prijava postaje Obrađena. Aktivno iznajmljivanje se završava normalno. Ako oprema već nema status Dostupna, nema šta da se otkaže, pa sistem samo postavlja izabrani status.
 
-Greške nema. Ako administrator odustane pre potvrde, prijava ostaje Nova. Obrađena prijava se ne menja.
+Ako nema veze sa serverom, sistem to kaže i odluka se ne beleži. Ako administrator odustane pre potvrde, prijava ostaje Nova. Obrađena prijava se ne menja.
 
 #### Funkcionalnost: Detalj opreme i istorija statusa
 
 **Podaci:** Izabrana oprema.
 
-**Opis:** Administrator iz pregleda opreme otvara jednu stavku. Sistem prikazuje njene podatke i trenutni status, istoriju svih promena statusa sa vremenom, starim i novim statusom, razlogom i administratorom, kao i sve prijave problema za tu opremu. Tako administrator vidi koliko je puta i zašto oprema bila na održavanju. Iz detalja prelazi na izmenu opreme i na promenu statusa, a može i ponovo da odštampa QR kod uređaja.
+**Opis:** Administrator iz pregleda opreme otvara jednu stavku. U slučaju uspeha, sistem prikazuje njene podatke i trenutni status, istoriju svih promena statusa sa vremenom, starim i novim statusom, razlogom i administratorom, kao i sve prijave problema za tu opremu. Tako administrator vidi koliko je puta i zašto oprema bila na održavanju. Iz detalja prelazi na izmenu opreme i na promenu statusa, a može i ponovo da odštampa QR kod uređaja.
 
-Greške nema. Istorija nikad nije prazna, jer prvu stavku upisuje dodavanje opreme.
+Ako nema veze sa serverom, sistem to kaže i detalj se ne prikazuje. Istorija nikad nije prazna, jer prvu stavku upisuje dodavanje opreme.
 
 #### Funkcionalnost: Zatvaranje iznajmljivanja
 

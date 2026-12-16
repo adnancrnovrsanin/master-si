@@ -90,7 +90,7 @@ Primer: cena 300 din po satu, preuzimanje u 9:40, vraćanje u 12:50. To je 190 m
 | # | Pravilo | Izvor | Zašto |
 |---|---|---|---|
 | 18 | Kad administrator promeni status iz Dostupna u Na održavanju ili Isključena, sistem otkazuje sve buduće rezervacije te opreme i obaveštava korisnike. Aktivno iznajmljivanje se završava normalno. | [O] | Inače bi korisnik došao po opremu koje nema. |
-| 19 | Oprema se ne briše. Trajno povlačenje je status Isključena. | [O] | Istorija iznajmljivanja ostaje cela. |
+| 19 | Oprema se ne briše. Privremeno isključenje iz sistema je status Isključena, a administrator je može vratiti u Dostupna. | [O] | Istorija iznajmljivanja ostaje cela. |
 
 ### Nalozi
 
