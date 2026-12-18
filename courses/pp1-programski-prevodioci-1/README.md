@@ -13,6 +13,10 @@
 
 **Samo jedan kolokvijum (K), 30 poena.** Termin: **28.11.2026. (subota)**, ili 23.1.2027. (po studentskoj grupi). Radi se u jednom od ta dva termina, ne u oba. Popravlja se u januarskom ispitnom roku. Prijava je ranije bila preko eStudent, Prijava ispita (26–30.10.), a tvoj servis već pokazuje kolokvijum, pa je prijava verovatno gotova.
 
+### K2: 23.12.2026. u 19:00 (dodato 17.12.2026.)
+
+Servis pokazuje „Kolokvijumi 2 СИ", šifra **13С114ПП1**, nastavna grupa 1, termin 19:00. To je SI šifra, pa gore pomenuto „važe IR pravila" treba proveriti. Gradivo K2 nije potvrđeno, pitati asistente. Vidi `KOLOKVIJUMI.md`.
+
 ### Gradivo (nepotvrđeno za ovu godinu)
 
 Prošlogodišnje obaveštenje asistenta (prepisano iz studentske grupe, datum u poruci je nejasan):

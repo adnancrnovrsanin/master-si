@@ -1,5 +1,41 @@
 # Kolokvijumi — jesenji semestar 2026/27
 
+## NOVO (17.12.2026.): PP1 drugi kolokvijum
+
+Servis, „Kolokvijumi 2 СИ 2026/27" (prijava 5.12., period 20–26.12.):
+
+| Predmet | Šifra | Datum | Termin |
+|---|---|---|---|
+| Programski prevodioci 1 | 13С114ПП1 (nast. grupa 1) | **23.12.2026. (sreda)** | **19:00** |
+
+- Do kolokvijuma je **6 dana** od danas.
+- **Gradivo K2 nije potvrđeno.** Pretpostavka: ono što nije bilo u K od 28.11., tj. top-down (P6/V6, FIRST/FOLLOW, LL(1), rekurzivni spust), verovatno i sintaksno-upravljano prevođenje. Pitati asistente (Mihajlo) pre nego što krenem da učim.
+- **Šifra je 13S (SI), ne 13E (IR)** kako piše u `courses/pp1-.../README.md`. Zato za vežbanje važe i `13S114PP1_K2` i stari `*_k2_*` fajlovi iz `materijali/kolokvijumi/`, ne samo IR varijanta.
+- Beleška 07 (FIRST/FOLLOW/LL(1)/rekurzivni spust) je već napisana, a ranije je bila preskočena sa Z10.
+- Lokacija nije u servisu (kolona „Poruka" prazna). Proveriti.
+
+### Šta je istorijski bilo na SI K2 (8 pročitanih: 2012, 2015–2019, nadoknada 2021)
+
+Uvek isto: **top-down (FIRST/FOLLOW/SELECT, LL(1), rekurzivni spust, često i obrnuto: iz koda parsera u gramatiku)**, **atributivna gramatika kao tekstualni zadatak** i **jedan LR zadatak** (LR(0)/SLR/LALR). Novije proverio na SI Wiki: **K2 2019** (parser→gramatika, LR(0)/SLR/LALR sa predikcionim skupovima, atributi za najdužu neopadajuću sekvencu), **K2 jan 2021** (lista identifikatora: gramatika, LL(1), atributi; LR(0)/SLR), **K2 2022** (LR(0) tabele→automat→gramatika→FOLLOW; dopuna rekurzivnog spusta i LL(1) transformacija; atributi za širinu binarnog stabla na nivou). K 2023 je bio jedan kolokvijum (PDA, regex + metoda pozicija, LALR). Mikrojava, tabela simbola, JFlex/CUP pisanje i generisanje koda se ni na jednom nisu pojavili. **LR je dakle bio na svakom proverenom K2 i jedan je od tri stuba, ne osiguranje.** Projekat 2026/27 (postavljen 2.12.2026.) je kompajler za Mikrojavu, ali nijedan stari K2 nije tražio gradivo koje se uči kroz projekat. Moguće je da ove godine profesor to menja, ali nema dokaza.
+
+### Plan 17–23.12. (radni dani ~1–1.5h, vikend je glavno vreme, ukupno ~14h)
+
+Realna raspoloživost: čet i pet skoro ništa, **sub i ned su glavni dani**, pon–sre kratko. Tri stuba su top-down, atributi i LR. CUP/AST i Mikrojava ispadaju.
+
+| Dan | Vreme | Šta | Izvor |
+|---|---|---|---|
+| čet 17.12. | 0–30 min | Samo pogledati, ako stigneš: prelistati `beleske/07`. Asistente ne pitamo, radimo po istorijskom obrascu | `beleske/07` |
+| pet 18.12. | ~1h | Top-down 1: FIRST/FOLLOW/SELECT na jednoj gramatici, na papiru | Z10 iz `zadaci/vezbanje.md` |
+| **sub 19.12.** | ~5h | **Top-down 2:** leva rekurzija, faktorizacija, provera LL(1), rekurzivni spust iz gramatike i obrnuto (iz koda u gramatiku). Posle pauze: **atributi 1:** S/L-atributi, atributno stablo, dodavanje atributa gramatici | `PP1_P08.pdf`, K2 2019/20 zad. 1, K2 2015/16 zad. 1–2, `PP1_P07.pdf` |
+| **ned 20.12.** | ~5h | **Atributi + rekurzivni spust zajedno:** preimenovanje atributa, parser sa atributima, provera L-atributivnosti. Pisanje `beleske/08` ide uz ovo. Na kraju prvi pokušaj celog K2 zadatka na vreme | `PP1_P07a.pdf`, `ATGramatike.rar`, K2 2012/13 zad. 1, K2 2017/18 zad. 1 |
+| pon 21.12. | ~1.5h | **LR:** jedan zadatak iz gramatike (SLR i LALR tabela) i jedan obrnuto, iz tabele nazad u automat i gramatiku (kao K2 2022) | `beleske/05`, K2 2019/20 zad. 2, K2 jan 2021 zad. 2, K2 2022 zad. 1 |
+| uto 22.12. | ~1.5h | Ponoviti grešaka iz nedeljnog pokušaja, najslabiju temu. Ne počinjati nove | |
+| sre 23.12. | ≤30 min | Samo cheatsheet recepata. **K2 u 19:00** | |
+
+Ako ispadne vikend (nema 5+5h), seče se dubina: prvo atributi uz rekurzivni spust (ostaje dodavanje atributa i atributno stablo). Sva tri stuba ostaju, jer su na svakom proverenom K2. LR je već rađen za K1 (`beleske/05`), pa je tu najmanje novog posla.
+
+Pravilo isto kao pre: prvo na papiru bez beleški, pa uporedi. Gradivo K2 ostaje pretpostavka (nije potvrđeno), a plan ne zavisi od potvrde.
+
 ## Situacija (od 8.11.2026.)
 
 **PP1 je dopunski ispit.** Dok se PP1 ne položi, ne mogu se polagati ostali predmeti sa mastera — ni njihovi kolokvijumi.
